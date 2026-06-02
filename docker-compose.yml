@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: one-in-six-postgres
+    environment:
+      POSTGRES_DB: one_in_six
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - one_in_six_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d one_in_six"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  one_in_six_pgdata:
